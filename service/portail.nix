@@ -27,7 +27,39 @@ in
       sslCertificateKey = "${secrets}/certs/_wildcard.${vars.base_host}.key";
     };
     appUrl = portailUrl;
-    directory.backend = "ldap"; 
+    directory.backend = "ldap";
+    attrs.labels = {
+      city = {
+        type = "text";
+        maxChars = 50;
+        names = {
+          fr = "Ville";
+          en = "City";
+        };
+      };
+      pronom = {
+        type = "text";
+        maxChars = 20;
+        names = {
+          fr = "Pronoms";
+          en = "Pronouns";
+        };
+      };
+      telephone = {
+        type = "telephone";
+        names = {
+          fr = "Téléphone";
+          en = "Telephone";
+        };
+      };
+      website = {
+        type = "text";
+        names = {
+          fr = "Site web";
+          en = "Website";
+        };
+      };
+    };
     oidc = {
       logSecretEvents = true;
       secretsDir = "/var/lib/portail/oidc";

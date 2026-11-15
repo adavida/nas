@@ -90,7 +90,7 @@ in
 
         nextcloud-occ config:system:set user_oidc use_pkce --value=true --type=boolean
         nextcloud-occ config:app:set user_oidc single_logout --value=1 --type=integer
-        nextcloud-occ user_oidc:provider portail --clientid=${nextcloudClientId}  --clientsecret-file=${config.services.portail.oidc.secretsDir}/nextcloud_secret --endsessionendpointuri=${portailUrl}/logout?rd=${ncUrl}/ --scope="openid email profile groups" --discoveryuri=${portailUrl}/.well-known/openid-configuration --unique-uid=0 --group-provisioning=1 --mapping-uid=email
+        nextcloud-occ user_oidc:provider portail --clientid=${nextcloudClientId}  --clientsecret-file=${config.services.portail.oidc.secretsDir}/nextcloud_secret --endsessionendpointuri=${portailUrl}/logout?rd=${ncUrl}/ --scope="openid email profile groups" --discoveryuri=${portailUrl}/.well-known/openid-configuration --unique-uid=0 --group-provisioning=1 --mapping-uid=email --mapping-display-name=name --mapping-phone=phone --mapping-pronouns=pronouns
         nextcloud-occ config:app:set user_oidc allow_multiple_user_backends --value=0 --type=string -n
 
         nextcloud-occ config:system:set allow_local_remote_servers --value=true --type=boolean
@@ -171,8 +171,29 @@ in
       oidc = {
         clientId = nextcloudClientId;
         enable = true;
+        exposeAttrs = [
+          {
+            label = "telephone";
+            claim = "phone";
+          }
+          {
+            label = "city";
+            claim = "address";
+          }
+          {
+            label = "pronom";
+            claim = "pronouns";
+          }
+          "website"
+        ];
         group = "nextcloud";
         redirectUris = [ "${ncUrl}/apps/user_oidc/code" ];
+        scopes = [
+          "openid"
+          "profile"
+          "email"
+          "groups"
+        ];
         user = "nextcloud";
       };
       url = ncUrl;

@@ -36,12 +36,30 @@ in
       };
 
       children = {
-        "cn=schema".includes = [
-          "${pkgs.openldap}/etc/schema/core.ldif"
-          "${pkgs.openldap}/etc/schema/cosine.ldif"
-          "${pkgs.openldap}/etc/schema/inetorgperson.ldif"
-          "${pkgs.openldap}/etc/schema/nis.ldif"
-        ];
+        "cn=schema" = {
+          includes = [
+            "${pkgs.openldap}/etc/schema/core.ldif"
+            "${pkgs.openldap}/etc/schema/cosine.ldif"
+            "${pkgs.openldap}/etc/schema/inetorgperson.ldif"
+            "${pkgs.openldap}/etc/schema/nis.ldif"
+          ];
+
+          # custom schema, loaded as cn={4}portail,cn=schema
+          children."cn={4}portail".attrs = {
+            objectClass = [ "olcSchemaConfig" ];
+            cn = [ "{4}portail" ];
+            olcAttributeTypes = [
+              "( 1.3.6.1.4.1.99999.1.1 NAME 'portailAttr' DESC 'Portal packed attribute, label=value' EQUALITY caseIgnoreMatch SUBSTR caseIgnoreSubstringsMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{512} )"
+              "( 1.3.6.1.4.1.99999.1.2 NAME 'city' DESC 'Portal attribute city' EQUALITY caseIgnoreMatch SUBSTR caseIgnoreSubstringsMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{512} )"
+              "( 1.3.6.1.4.1.99999.1.3 NAME 'telephone' DESC 'Portal attribute telephone' EQUALITY caseIgnoreMatch SUBSTR caseIgnoreSubstringsMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{512} )"
+              "( 1.3.6.1.4.1.99999.1.4 NAME 'website' DESC 'Portal attribute website' EQUALITY caseIgnoreMatch SUBSTR caseIgnoreSubstringsMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{512} )"
+              "( 1.3.6.1.4.1.99999.1.5 NAME 'pronom' DESC 'Portal attribute pronouns' EQUALITY caseIgnoreMatch SUBSTR caseIgnoreSubstringsMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{512} )"
+            ];
+            olcObjectClasses = [
+              "( 1.3.6.1.4.1.99999.2.1 NAME 'portailUser' DESC 'Auxiliary class carrying portal custom attributes' SUP top AUXILIARY MAY ( portailAttr $ city $ telephone $ website $ pronom ) )"
+            ];
+          };
+        };
 
         "olcDatabase={1}mdb".attrs = {
           objectClass = [
@@ -73,6 +91,7 @@ in
                               by * none''
           ];
         };
+
       };
     };
   };
