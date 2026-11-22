@@ -21,9 +21,9 @@
         inputs.portail.nixosModules.default
         ./common.nix
         ./service/clamav.nix
-        ./service/collabora.nix
+        # ./service/collabora.nix
         ./service/coredns.nix
-        ./service/immich.nix
+        # ./service/immich.nix
         ./service/jellyfin.nix
         ./service/logs.nix
         ./service/monitor.nix

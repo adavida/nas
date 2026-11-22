@@ -8,7 +8,7 @@
   ...
 }:
 let
-  collaboraHost = config.services.collabora-online.settings.server_name;
+  collaboraHost = ""; # config.services.collabora-online.settings.server_name;
   ncHost = "nc.${vars.base_host}";
   ncUrl = "https://${ncHost}";
   nextcloudClientId = "nextcloud";
