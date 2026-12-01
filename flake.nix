@@ -2,7 +2,7 @@
   description = "A simple NixOS flake";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     portail = {
       url = "github:adavida/portail_nas";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -21,9 +21,9 @@
         inputs.portail.nixosModules.default
         ./common.nix
         ./service/clamav.nix
-        # ./service/collabora.nix
+        ./service/collabora.nix
         ./service/coredns.nix
-        # ./service/immich.nix
+        ./service/immich.nix
         ./service/jellyfin.nix
         ./service/logs.nix
         ./service/monitor.nix
@@ -31,7 +31,6 @@
         ./service/nginx.nix
         ./service/openldap.nix
         ./service/portail.nix
-        # ./service/photoprism.nix
         ./service/sftp.nix
         {
           _module.args = {

@@ -2,16 +2,16 @@
   "nodes": {
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795258312,
-        "narHash": "sha256-IEuDsf80ubivfpidbRsIm30HVo7PZIdZt1stRsbaY4Y=",
+        "lastModified": 1796009367,
+        "narHash": "sha256-gxzydX7Fzv05DYABur5VB/qZtNrj6lEris2qdD2IuaE=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "94c3211b0ee8ba969a3f12eb4aff8ba0f72971dd",
+        "rev": "8ffbc60b79e394393670d18a3c9a6b3d72aac6eb",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-26.05",
+        "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -23,11 +23,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794861147,
-        "narHash": "sha256-TWtgAGyanOBiTW9MvsarhmuNrihOA6O/m8zZS1ft0YA=",
+        "lastModified": 1796121741,
+        "narHash": "sha256-nXRIN+LU4FZ377J5axRdQF94ajQAbcRG2Zj4lRRVuG0=",
         "owner": "adavida",
         "repo": "portail_nas",
-        "rev": "77c67d6a0f10982de0eb3ab053d05fa6e17f0129",
+        "rev": "0b5e1a67b7611b68a230be6ada2e8bfc816a0a9c",
         "type": "github"
       },
       "original": {

@@ -48,7 +48,6 @@ BASE_PATH_KEY="${BASE_PATH}/key"
 gen_secret "$BASE_PATH_SECRETS/olcRootPW"
 slappasswd -s $(cat "$BASE_PATH_SECRETS/olcRootPW") > "$BASE_PATH_SECRETS/olcRootPW.sha"
 
-gen_secret "$BASE_PATH_SECRETS/nextcloud/adminpass"
 gen_secret "$BASE_PATH_SECRETS/nextcloud/dbpass"
 
 gen_secret "$BASE_PATH_SECRETS/photoprism/adminpass"

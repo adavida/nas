@@ -17,7 +17,6 @@ in
 {
   services.nextcloud = {
     config = {
-      adminpassFile = "${path.secrets}/nextcloud/adminpass";
       dbhost = "127.0.0.1";
       dbname = "nextcloud";
       dbpassFile = "${path.secrets}/nextcloud/dbpass";

@@ -13,7 +13,10 @@ let
   portailUrl = config.services.portail.appUrl;
 in
 {
-  services.journald.extraConfig = "Storage=persistent";
+  # services.journald.extraConfig = "Storage=persistent";
+  services.journald.settings.Journal = {
+    Storage = "persistent";
+  };
 
   environment.etc."grafana-secret" = {
     group = "grafana";
