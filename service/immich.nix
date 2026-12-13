@@ -12,8 +12,6 @@ let
   portailUrl = config.services.portail.appUrl;
 in
 {
-  nixpkgs.config.permittedInsecurePackages = [ "immich-2.7.5" ];
-
   services.immich = {
     accelerationDevices = [
       "/dev/dri/renderD128"

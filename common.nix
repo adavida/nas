@@ -83,6 +83,33 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  # upstream fix "python3.pkgs.openexr: fix build" (2026-12-12), pas encore sur nixos-26.11 :
+  # strippe les version pins des build-deps dans pyproject.toml, sinon pypa-build
+  # échoue sur openexr (build>=1.6.1 / scikit-build-core>=1.1.1 introuvables).
+  # À retirer dès que le cherry-pick arrive sur nixos-26.11 + nix flake update.
+  nixpkgs.overlays = [
+    (
+      final: prev:
+      let
+        fixOpenexr =
+          py:
+          py.override {
+            packageOverrides = self: super: {
+              openexr = super.openexr.overridePythonAttrs (_old: {
+                postPatch = ''
+                  sed -i 's/==[^"]*"/"/g' pyproject.toml
+                '';
+              });
+            };
+          };
+      in
+      {
+        python314 = fixOpenexr prev.python314;
+        python315 = fixOpenexr prev.python315;
+      }
+    )
+  ];
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment = {
